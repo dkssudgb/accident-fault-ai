@@ -1,0 +1,41 @@
+# Fault Check - Python dependencies
+#
+# ⚠️ torch/torchvision은 이 파일에 없습니다. 반드시 먼저 설치하세요:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+#   (CUDA 13.2 기준. 드라이버 580 이상 필요)
+#   설치 후 확인: python -c "import torch; print(torch.cuda.is_available())"
+#
+# 그다음: pip install -r requirements.txt
+
+# ---- 공통 ----
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+tqdm>=4.66
+python-dotenv>=1.0
+
+# ---- 영상 처리 (디코딩·프레임 샘플링) ----
+opencv-python>=4.10
+
+# ---- 객체 인식·추적 (models/) ----
+ultralytics>=8.3        # YOLO 탐지 + ByteTrack 추적
+lap>=0.5.12             # 추적기 매칭(ultralytics tracker 의존)
+
+# ---- 규칙 엔진 (rules/) ----
+pydantic>=2.7
+
+# ---- API 서버 (server/) ----
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9  # 영상 업로드(multipart/form-data)
+
+# ---- 평가 (eval/) ----
+scikit-learn>=1.5
+matplotlib>=3.9
+
+# ---- 개발·테스트 ----
+pytest>=8.0
+
+# ---- 2단계 확장 시 (지금은 사용 안 함) ----
+# sentence-transformers>=3.0   # 사례 의미 검색
+# faiss-cpu>=1.8               # 벡터 인덱스
