@@ -1,0 +1,335 @@
+{
+  "source": "AI Hub 교통사고 영상 라벨",
+  "selection": {
+    "top_n": 15,
+    "min_count": 100,
+    "coverage": 0.5276
+  },
+  "code_maps": {
+    "accident_object": {
+      "0": "차대차",
+      "1": "차대보행자",
+      "2": "차대이륜차",
+      "3": "차대자전거"
+    },
+    "accident_place": {
+      "0": "직선도로",
+      "1": "사거리교차로(신호등없음)",
+      "2": "사거리교차로(신호등있음)",
+      "3": "T자형교차로",
+      "4": "차도와차도가아닌장소",
+      "5": "주차장(또는차도가아닌장소)",
+      "6": "회전교차로",
+      "7": "횡단보도(신호등없음)",
+      "8": "횡단보도(신호등있음)",
+      "9": "횡단보도없음",
+      "10": "횡단보도(신호등없음)부근",
+      "11": "횡단보도(신호등있음)부근",
+      "12": "육교및지하도부근",
+      "13": "고속도로(자동차전용도로)포함",
+      "14": "자전거도로"
+    }
+  },
+  "types": [
+    {
+      "traffic_accident_type": 11,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 6,
+      "vehicle_a_progress_info": 9,
+      "vehicle_b_progress_info": 10,
+      "count": {
+        "total": 3181,
+        "train": 2819,
+        "val": 362
+      },
+      "base_rate": {
+        "a": 30,
+        "b": 70
+      },
+      "rate_variants": 2,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 2,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 0,
+      "vehicle_a_progress_info": 2,
+      "vehicle_b_progress_info": 2,
+      "count": {
+        "total": 1506,
+        "train": 1352,
+        "val": 154
+      },
+      "base_rate": {
+        "a": 0,
+        "b": 100
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 1,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 0,
+      "vehicle_a_progress_info": 1,
+      "vehicle_b_progress_info": 1,
+      "count": {
+        "total": 1101,
+        "train": 970,
+        "val": 131
+      },
+      "base_rate": {
+        "a": 100,
+        "b": 0
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 13,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 6,
+      "vehicle_a_progress_info": 11,
+      "vehicle_b_progress_info": 12,
+      "count": {
+        "total": 715,
+        "train": 652,
+        "val": 63
+      },
+      "base_rate": {
+        "a": 100,
+        "b": 0
+      },
+      "rate_variants": 2,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 194,
+      "folder": "차대차_고속도로(자동차전용도로)포함",
+      "accident_object": "차대차",
+      "accident_place": "고속도로(자동차전용도로)포함",
+      "accident_place_feature": 41,
+      "vehicle_a_progress_info": 91,
+      "vehicle_b_progress_info": 1,
+      "count": {
+        "total": 512,
+        "train": 460,
+        "val": 52
+      },
+      "base_rate": {
+        "a": 100,
+        "b": 0
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 60,
+      "folder": "차대차_사거리교차로(신호등있음)",
+      "accident_object": "차대차",
+      "accident_place": "사거리교차로(신호등있음)",
+      "accident_place_feature": 18,
+      "vehicle_a_progress_info": 47,
+      "vehicle_b_progress_info": 52,
+      "count": {
+        "total": 460,
+        "train": 416,
+        "val": 44
+      },
+      "base_rate": {
+        "a": 0,
+        "b": 100
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 21,
+      "folder": "차대차_사거리교차로(신호등없음)",
+      "accident_object": "차대차",
+      "accident_place": "사거리교차로(신호등없음)",
+      "accident_place_feature": 10,
+      "vehicle_a_progress_info": 16,
+      "vehicle_b_progress_info": 18,
+      "count": {
+        "total": 449,
+        "train": 399,
+        "val": 50
+      },
+      "base_rate": {
+        "a": 40,
+        "b": 60
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 126,
+      "folder": "차대차_주차장(또는차도가아닌장소)",
+      "accident_object": "차대차",
+      "accident_place": "주차장(또는차도가아닌장소)",
+      "accident_place_feature": 22,
+      "vehicle_a_progress_info": 57,
+      "vehicle_b_progress_info": 64,
+      "count": {
+        "total": 396,
+        "train": 349,
+        "val": 47
+      },
+      "base_rate": {
+        "a": 30,
+        "b": 70
+      },
+      "rate_variants": 2,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 189,
+      "folder": "차대차_고속도로(자동차전용도로)포함",
+      "accident_object": "차대차",
+      "accident_place": "고속도로(자동차전용도로)포함",
+      "accident_place_feature": 38,
+      "vehicle_a_progress_info": 9,
+      "vehicle_b_progress_info": 89,
+      "count": {
+        "total": 389,
+        "train": 340,
+        "val": 49
+      },
+      "base_rate": {
+        "a": 30,
+        "b": 70
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 5,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 3,
+      "vehicle_a_progress_info": 4,
+      "vehicle_b_progress_info": 5,
+      "count": {
+        "total": 381,
+        "train": 338,
+        "val": 43
+      },
+      "base_rate": {
+        "a": 0,
+        "b": 100
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 12,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 6,
+      "vehicle_a_progress_info": 10,
+      "vehicle_b_progress_info": 11,
+      "count": {
+        "total": 311,
+        "train": 284,
+        "val": 27
+      },
+      "base_rate": {
+        "a": 50,
+        "b": 50
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 0,
+      "folder": "차대차_직선도로",
+      "accident_object": "차대차",
+      "accident_place": "직선도로",
+      "accident_place_feature": 0,
+      "vehicle_a_progress_info": 0,
+      "vehicle_b_progress_info": 0,
+      "count": {
+        "total": 296,
+        "train": 266,
+        "val": 30
+      },
+      "base_rate": {
+        "a": 80,
+        "b": 20
+      },
+      "rate_variants": 10,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 111,
+      "folder": "차대차_T자형교차로",
+      "accident_object": "차대차",
+      "accident_place": "T자형교차로",
+      "accident_place_feature": 11,
+      "vehicle_a_progress_info": 25,
+      "vehicle_b_progress_info": 57,
+      "count": {
+        "total": 265,
+        "train": 224,
+        "val": 41
+      },
+      "base_rate": {
+        "a": 20,
+        "b": 80
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 127,
+      "folder": "차대차_주차장(또는차도가아닌장소)",
+      "accident_object": "차대차",
+      "accident_place": "주차장(또는차도가아닌장소)",
+      "accident_place_feature": 22,
+      "vehicle_a_progress_info": 57,
+      "vehicle_b_progress_info": 65,
+      "count": {
+        "total": 262,
+        "train": 237,
+        "val": 25
+      },
+      "base_rate": {
+        "a": 25,
+        "b": 75
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 106,
+      "folder": "차대차_T자형교차로",
+      "accident_object": "차대차",
+      "accident_place": "T자형교차로",
+      "accident_place_feature": 10,
+      "vehicle_a_progress_info": 4,
+      "vehicle_b_progress_info": 45,
+      "count": {
+        "total": 250,
+        "train": 227,
+        "val": 23
+      },
+      "base_rate": {
+        "a": 30,
+        "b": 70
+      },
+      "rate_variants": 1,
+      "chart_no": null
+    }
+  ]
+}
