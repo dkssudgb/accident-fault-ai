@@ -1,334 +1,463 @@
 {
-  "source": "AI Hub 교통사고 영상 라벨",
+  "source": "AI Hub 교통사고 영상 라벨 + rules/accident_types.csv",
+  "scope": "차대차",
   "selection": {
+    "strategy": "count",
     "top_n": 15,
+    "per_place": 2,
     "min_count": 100,
-    "coverage": 0.5276
-  },
-  "code_maps": {
-    "accident_object": {
-      "0": "차대차",
-      "1": "차대보행자",
-      "2": "차대이륜차",
-      "3": "차대자전거"
-    },
-    "accident_place": {
-      "0": "직선도로",
-      "1": "사거리교차로(신호등없음)",
-      "2": "사거리교차로(신호등있음)",
-      "3": "T자형교차로",
-      "4": "차도와차도가아닌장소",
-      "5": "주차장(또는차도가아닌장소)",
-      "6": "회전교차로",
-      "7": "횡단보도(신호등없음)",
-      "8": "횡단보도(신호등있음)",
-      "9": "횡단보도없음",
-      "10": "횡단보도(신호등없음)부근",
-      "11": "횡단보도(신호등있음)부근",
-      "12": "육교및지하도부근",
-      "13": "고속도로(자동차전용도로)포함",
-      "14": "자전거도로"
-    }
+    "filter": "type_ok",
+    "coverage": 0.662
   },
   "types": [
     {
       "traffic_accident_type": 11,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 6,
-      "vehicle_a_progress_info": 9,
-      "vehicle_b_progress_info": 10,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 6,
+        "text": "차로변경(진로변경)"
+      },
+      "vehicle_a_progress_info": {
+        "code": 9,
+        "text": "후행 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 10,
+        "text": "선행 진로 변경"
+      },
       "count": {
-        "total": 3181,
-        "train": 2819,
+        "total": 3168,
+        "train": 2806,
         "val": 362
       },
       "base_rate": {
         "a": 30,
         "b": 70
       },
-      "rate_variants": 2,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 2,
       "chart_no": null
     },
     {
       "traffic_accident_type": 2,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 0,
-      "vehicle_a_progress_info": 2,
-      "vehicle_b_progress_info": 2,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 0,
+        "text": "추돌 사고"
+      },
+      "vehicle_a_progress_info": {
+        "code": 2,
+        "text": "주(정)차"
+      },
+      "vehicle_b_progress_info": {
+        "code": 2,
+        "text": "후행 추돌"
+      },
       "count": {
-        "total": 1506,
-        "train": 1352,
-        "val": 154
+        "total": 1496,
+        "train": 1343,
+        "val": 153
       },
       "base_rate": {
         "a": 0,
         "b": 100
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 1,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 0,
-      "vehicle_a_progress_info": 1,
-      "vehicle_b_progress_info": 1,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 0,
+        "text": "추돌 사고"
+      },
+      "vehicle_a_progress_info": {
+        "code": 1,
+        "text": "후행 추돌"
+      },
+      "vehicle_b_progress_info": {
+        "code": 1,
+        "text": "선행 직진"
+      },
       "count": {
-        "total": 1101,
-        "train": 970,
-        "val": 131
+        "total": 1083,
+        "train": 954,
+        "val": 129
       },
       "base_rate": {
         "a": 100,
         "b": 0
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 13,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 6,
-      "vehicle_a_progress_info": 11,
-      "vehicle_b_progress_info": 12,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 6,
+        "text": "차로변경(진로변경)"
+      },
+      "vehicle_a_progress_info": {
+        "code": 11,
+        "text": "정체차로에서 대기 중 진로변경(측면 충돌)"
+      },
+      "vehicle_b_progress_info": {
+        "code": 12,
+        "text": "직진(측면 충돌)"
+      },
       "count": {
-        "total": 715,
-        "train": 652,
-        "val": 63
+        "total": 707,
+        "train": 645,
+        "val": 62
       },
       "base_rate": {
         "a": 100,
         "b": 0
       },
-      "rate_variants": 2,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 2,
       "chart_no": null
     },
     {
       "traffic_accident_type": 194,
-      "folder": "차대차_고속도로(자동차전용도로)포함",
-      "accident_object": "차대차",
-      "accident_place": "고속도로(자동차전용도로)포함",
-      "accident_place_feature": 41,
-      "vehicle_a_progress_info": 91,
-      "vehicle_b_progress_info": 1,
+      "accident_object": 0,
+      "accident_place": 13,
+      "accident_place_name": "고속도로(자동차전용도로)포함",
+      "accident_place_feature": {
+        "code": 41,
+        "text": "추돌"
+      },
+      "vehicle_a_progress_info": {
+        "code": 91,
+        "text": "선행 차량 추돌"
+      },
+      "vehicle_b_progress_info": {
+        "code": 1,
+        "text": "선행직진"
+      },
       "count": {
-        "total": 512,
-        "train": 460,
-        "val": 52
+        "total": 511,
+        "train": 458,
+        "val": 53
       },
       "base_rate": {
         "a": 100,
         "b": 0
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 60,
-      "folder": "차대차_사거리교차로(신호등있음)",
-      "accident_object": "차대차",
-      "accident_place": "사거리교차로(신호등있음)",
-      "accident_place_feature": 18,
-      "vehicle_a_progress_info": 47,
-      "vehicle_b_progress_info": 52,
+      "accident_object": 0,
+      "accident_place": 2,
+      "accident_place_name": "사거리교차로(신호등있음)",
+      "accident_place_feature": {
+        "code": 18,
+        "text": "상대 차량이 측면 방향에서 진입"
+      },
+      "vehicle_a_progress_info": {
+        "code": 47,
+        "text": "[녹색신호] 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 52,
+        "text": "[적색신호] 직진"
+      },
       "count": {
-        "total": 460,
-        "train": 416,
-        "val": 44
+        "total": 451,
+        "train": 409,
+        "val": 42
       },
       "base_rate": {
         "a": 0,
         "b": 100
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 21,
-      "folder": "차대차_사거리교차로(신호등없음)",
-      "accident_object": "차대차",
-      "accident_place": "사거리교차로(신호등없음)",
-      "accident_place_feature": 10,
-      "vehicle_a_progress_info": 16,
-      "vehicle_b_progress_info": 18,
+      "accident_object": 0,
+      "accident_place": 1,
+      "accident_place_name": "사거리교차로(신호등없음)",
+      "accident_place_feature": {
+        "code": 10,
+        "text": "동일폭 도로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 16,
+        "text": "오른쪽에서 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 18,
+        "text": "왼쪽에서 직진"
+      },
       "count": {
         "total": 449,
-        "train": 399,
-        "val": 50
+        "train": 397,
+        "val": 52
       },
       "base_rate": {
         "a": 40,
         "b": 60
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 126,
-      "folder": "차대차_주차장(또는차도가아닌장소)",
-      "accident_object": "차대차",
-      "accident_place": "주차장(또는차도가아닌장소)",
-      "accident_place_feature": 22,
-      "vehicle_a_progress_info": 57,
-      "vehicle_b_progress_info": 64,
+      "accident_object": 0,
+      "accident_place": 5,
+      "accident_place_name": "주차장(또는차도가아닌장소)",
+      "accident_place_feature": {
+        "code": 22,
+        "text": "주차구역과 통로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 57,
+        "text": "통로 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 64,
+        "text": "주차구역에서 직진 출자"
+      },
       "count": {
-        "total": 396,
-        "train": 349,
-        "val": 47
+        "total": 390,
+        "train": 344,
+        "val": 46
       },
       "base_rate": {
         "a": 30,
         "b": 70
       },
-      "rate_variants": 2,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 3,
       "chart_no": null
     },
     {
       "traffic_accident_type": 189,
-      "folder": "차대차_고속도로(자동차전용도로)포함",
-      "accident_object": "차대차",
-      "accident_place": "고속도로(자동차전용도로)포함",
-      "accident_place_feature": 38,
-      "vehicle_a_progress_info": 9,
-      "vehicle_b_progress_info": 89,
+      "accident_object": 0,
+      "accident_place": 13,
+      "accident_place_name": "고속도로(자동차전용도로)포함",
+      "accident_place_feature": {
+        "code": 38,
+        "text": "주행차로와 주행차로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 9,
+        "text": "후행직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 89,
+        "text": "주행차로에서 주행차로로 변경"
+      },
       "count": {
-        "total": 389,
-        "train": 340,
-        "val": 49
+        "total": 384,
+        "train": 338,
+        "val": 46
       },
       "base_rate": {
         "a": 30,
         "b": 70
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 5,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 3,
-      "vehicle_a_progress_info": 4,
-      "vehicle_b_progress_info": 5,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 3,
+        "text": "역주행 사고(중앙선 침범)"
+      },
+      "vehicle_a_progress_info": {
+        "code": 4,
+        "text": "직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 5,
+        "text": "중앙선 침범 직진"
+      },
       "count": {
-        "total": 381,
-        "train": 338,
+        "total": 379,
+        "train": 336,
         "val": 43
       },
       "base_rate": {
         "a": 0,
         "b": 100
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 12,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 6,
-      "vehicle_a_progress_info": 10,
-      "vehicle_b_progress_info": 11,
+      "accident_object": 0,
+      "accident_place": 0,
+      "accident_place_name": "직선도로",
+      "accident_place_feature": {
+        "code": 6,
+        "text": "차로변경(진로변경)"
+      },
+      "vehicle_a_progress_info": {
+        "code": 10,
+        "text": "동시 차로변경(진로변경)"
+      },
+      "vehicle_b_progress_info": {
+        "code": 11,
+        "text": "동시 차로변경(진로변경)"
+      },
       "count": {
-        "total": 311,
-        "train": 284,
-        "val": 27
+        "total": 306,
+        "train": 280,
+        "val": 26
       },
       "base_rate": {
         "a": 50,
         "b": 50
       },
-      "rate_variants": 1,
-      "chart_no": null
-    },
-    {
-      "traffic_accident_type": 0,
-      "folder": "차대차_직선도로",
-      "accident_object": "차대차",
-      "accident_place": "직선도로",
-      "accident_place_feature": 0,
-      "vehicle_a_progress_info": 0,
-      "vehicle_b_progress_info": 0,
-      "count": {
-        "total": 296,
-        "train": 266,
-        "val": 30
-      },
-      "base_rate": {
-        "a": 80,
-        "b": 20
-      },
-      "rate_variants": 10,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 111,
-      "folder": "차대차_T자형교차로",
-      "accident_object": "차대차",
-      "accident_place": "T자형교차로",
-      "accident_place_feature": 11,
-      "vehicle_a_progress_info": 25,
-      "vehicle_b_progress_info": 57,
+      "accident_object": 0,
+      "accident_place": 3,
+      "accident_place_name": "T자형교차로",
+      "accident_place_feature": {
+        "code": 11,
+        "text": "대로와 소로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 25,
+        "text": "대로에서 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 57,
+        "text": "소로에서 우회전"
+      },
       "count": {
-        "total": 265,
-        "train": 224,
+        "total": 263,
+        "train": 222,
         "val": 41
       },
       "base_rate": {
         "a": 20,
         "b": 80
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 127,
-      "folder": "차대차_주차장(또는차도가아닌장소)",
-      "accident_object": "차대차",
-      "accident_place": "주차장(또는차도가아닌장소)",
-      "accident_place_feature": 22,
-      "vehicle_a_progress_info": 57,
-      "vehicle_b_progress_info": 65,
+      "accident_object": 0,
+      "accident_place": 5,
+      "accident_place_name": "주차장(또는차도가아닌장소)",
+      "accident_place_feature": {
+        "code": 22,
+        "text": "주차구역과 통로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 57,
+        "text": "통로 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 65,
+        "text": "주차구역에서 후진 출자"
+      },
       "count": {
-        "total": 262,
-        "train": 237,
-        "val": 25
+        "total": 259,
+        "train": 235,
+        "val": 24
       },
       "base_rate": {
         "a": 25,
         "b": 75
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     },
     {
       "traffic_accident_type": 106,
-      "folder": "차대차_T자형교차로",
-      "accident_object": "차대차",
-      "accident_place": "T자형교차로",
-      "accident_place_feature": 10,
-      "vehicle_a_progress_info": 4,
-      "vehicle_b_progress_info": 45,
+      "accident_object": 0,
+      "accident_place": 3,
+      "accident_place_name": "T자형교차로",
+      "accident_place_feature": {
+        "code": 10,
+        "text": "동일폭 도로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 4,
+        "text": "직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 45,
+        "text": "우회전"
+      },
       "count": {
-        "total": 250,
-        "train": 227,
+        "total": 244,
+        "train": 221,
         "val": 23
       },
       "base_rate": {
         "a": 30,
         "b": 70
       },
-      "rate_variants": 1,
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
+      "chart_no": null
+    },
+    {
+      "traffic_accident_type": 110,
+      "accident_object": 0,
+      "accident_place": 3,
+      "accident_place_name": "T자형교차로",
+      "accident_place_feature": {
+        "code": 11,
+        "text": "대로와 소로"
+      },
+      "vehicle_a_progress_info": {
+        "code": 25,
+        "text": "대로에서 직진"
+      },
+      "vehicle_b_progress_info": {
+        "code": 28,
+        "text": "소로에서 좌회전"
+      },
+      "count": {
+        "total": 236,
+        "train": 202,
+        "val": 34
+      },
+      "base_rate": {
+        "a": 10,
+        "b": 90
+      },
+      "label_rate_matches_pdf": true,
+      "n_rate_off": 0,
       "chart_no": null
     }
   ]
