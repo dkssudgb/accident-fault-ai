@@ -1,0 +1,151 @@
+{
+  "criteria_version": "자동차사고 과실비율 인정기준 제10차 개정판 (2023년 6월, 표지 표기 '2023.6.')",
+  "source": "data/자동차사고과실비율인정기준(`23.6.)_최종.pdf",
+  "page_basis": "page는 PDF 쪽 번호(1부터). 책에 인쇄된 쪽 번호는 page - 1",
+  "orientation": "6유형 모두 도표의 A/B가 AI Hub 라벨의 A/B와 같은 차량이다. target도 그대로 쓴다",
+  "modifier_rules": {
+    "page": [21, 22, 145, 146],
+    "rules": [
+      "수정요소는 사고 발생이나 손해 확대에 영향을 끼친 것으로 판단될 때에만 가산·감산한다",
+      "+ 값은 해당 차량에 가산하고 상대 차량에서 감산한다. - 값은 해당 차량에서 감산하고 상대 차량에 가산할 수 있다",
+      "기본 비율이 A 0 : B 100이면 A의 수정요소를 먼저 적용하고, B 과실이 100% 미만인 경우에 한하여 B의 수정요소를 적용한다",
+      "일방 최종 값은 100%를 넘거나 0%보다 작을 수 없고, 양쪽 합은 언제나 100%",
+      "현저한 과실과 중대한 과실이 겹치면 중대한 과실만 적용한다",
+      "현저한 과실끼리는 중복 적용 가능하되 합하여 최대 20%",
+      "중대한 과실끼리는 중복 적용 가능. 최종 값은 100%를 넘지 못한다(피해자에게 회피·예측 가능성이 있으면 10% 안에서 피해자 과실 부여 가능)"
+    ],
+    "notable_negligence": "현저한 과실 (+)5~10: ①졸음운전·한눈팔기 등 전방주시의무 위반이 심하거나 핸들·브레이크 조작이 늦은 경우 ②혈중알코올농도 0.03% 미만 음주운전 ③시속 20㎞ 미만 제한속도 위반 ④야간·비 오는 날 등 시야가 좋지 않은 상황에서 차량 유리의 암도가 높은 차량 운전 ⑤운전 중 휴대전화 사용 또는 영상표시장치 시청·조작",
+    "gross_negligence": "중대한 과실 (+)10~20: ①시속 20㎞ 이상 제한속도 위반(위반 정도에 따라 (+)20% 이상도 가능) ②혈중알코올농도 0.03% 이상 음주운전 ③마약 등 약물운전 ④무면허 운전 ⑤공동위험행위(도로교통법 46조) ⑥난폭운전(도로교통법 제46조의3)"
+  },
+  "types": [
+    {
+      "traffic_accident_type": 11,
+      "chart_no": "차43-2",
+      "chart_title": "후행 직진 대 선행 진로변경",
+      "legacy_ref": "AI Hub 설명서 p.8: 직선도로 / 차로변경(진로변경) / A 후행 직진 / B 선행 진로 변경 (30:70)",
+      "mapping_status": "확정",
+      "page": 373,
+      "base_rate": {"a": 30, "b": 70},
+      "aihub_base_rate": {"a": 30, "b": 70},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "a_notable_negligence", "ref": "①", "target": "a", "delta": 10, "label": "A 현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": "②", "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "b_turn_signal_missing_or_late", "ref": null, "target": "b", "delta": 10, "label": "B 진로변경 신호불이행·지연", "fact": "b.turn_signal == false or b.turn_signal_late == true"},
+        {"id": "b_bus_hov_lane_violation", "ref": null, "target": "b", "delta": 10, "label": "B 버스·다인승전용차로 위반", "fact": "b.entered_restricted_lane == true"},
+        {"id": "b_lane_change_prohibited_zone", "ref": "③", "target": "b", "delta": 20, "label": "B 진로변경금지장소", "fact": "b.crossed_solid_lane_line == true"},
+        {"id": "b_notable_negligence", "ref": null, "target": "b", "delta": 10, "label": "B 현저한 과실", "fact": "b.notable_negligence == true"},
+        {"id": "b_gross_negligence", "ref": "①", "target": "b", "delta": 20, "label": "B 중대한 과실", "fact": "b.gross_negligence == true"},
+        {"id": "b_expressway_passing_lane_change", "ref": "④", "target": "b", "delta": 10, "label": "B 고속도로(자동차전용도로 포함) 추월차로로 차로 변경", "fact": "road.type == 'expressway' and b.target_lane == 'passing'"}
+      ],
+      "notes": "舊 252, 388, 389, 503, 504 기준. ref는 도표에 인쇄된 원 번호 그대로이며 해설 번호와 어긋난다: 해설 ①=신호불이행·지연(30m, 고속도로 100m 전 신호), ②=버스전용차로, ③=진로변경금지장소(실선), ④=고속도로 추월차로. 도표에서는 A 현저·B 중대에 ①, A 중대에 ②가 붙어 있고 신호불이행·전용차로 행에는 번호가 없다. 활용시 참고: 방향지시등 없이 매우 가까운 거리에서 갑자기 차로를 변경해 후행 직진차가 예측·회피할 수 없었던 경우 차로 변경 차량 일방과실(B100)을 적용할 수도 있다. 같은 차로 안에서 2대가 병렬 진행 가능한 폭의 도로, 백색 점선 구간에서 후행차가 추월하며 선행차 앞으로 차로를 바꾸는 경우에도 적용·준용. 고속도로 주행차로→주행차로 변경(AI Hub 189)은 장소가 달라 이 파일 범위 밖."
+    },
+    {
+      "traffic_accident_type": 2,
+      "chart_no": "차42-2",
+      "chart_title": "일반 도로 가장자리(갓길포함) 주·정차",
+      "legacy_ref": "AI Hub 설명서 p.7: 직선도로 / 추돌 사고 / A 주(정)차 / B 후행 추돌 (0:100)",
+      "mapping_status": "확정",
+      "page": 361,
+      "base_rate": {"a": 0, "b": 100},
+      "aihub_base_rate": {"a": 0, "b": 100},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "a_poor_visibility", "ref": "①", "target": "a", "delta": 10, "label": "A 시야불량", "fact": "env.poor_visibility == true"},
+        {"id": "a_no_parking_zone", "ref": "②", "target": "a", "delta": 10, "label": "A 주정차 금지장소", "fact": "a.parked_in_prohibited_zone == true"},
+        {"id": "a_parking_method_violation", "ref": "③", "target": "a", "delta": 10, "label": "A 주정차 방법 위반", "fact": "a.parking_method_violation == true"},
+        {"id": "a_no_hazard_lights_or_safety_measures", "ref": "④", "target": "a", "delta": 10, "label": "A 비상등화 등 안전조치 불이행", "fact": "a.hazard_or_position_lights_on == false"},
+        {"id": "a_notable_negligence", "ref": null, "target": "a", "delta": 10, "label": "A 현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": null, "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "a_unavoidable_stop", "ref": "⑤", "target": "a", "delta": -10, "label": "A 회피불능", "fact": "a.forced_stop_could_not_move_to_shoulder == true"},
+        {"id": "b_notable_negligence", "ref": null, "target": "b", "delta": 10, "label": "B 현저한 과실", "fact": "b.notable_negligence == true"},
+        {"id": "b_gross_negligence", "ref": null, "target": "b", "delta": 20, "label": "B 중대한 과실", "fact": "b.gross_negligence == true"}
+      ],
+      "notes": "舊 255, 394 기준. 후보: 차42-1(차로 주·정차 중 재추돌, 80:20), 차42-3(고속도로 갓길 주·정차, A추돌 100:0), 차41-1(앞차 정지 직후 포함 주행 중 추돌). AI Hub에는 차42-1에 맞는 유형 0(80:20)과 고속도로 유형이 따로 있고, 진행 정보 문구(주(정)차/후행 추돌)와 비율 0:100이 일치해 차42-2로 확정했다. 단 AI Hub 문구에는 '가장자리(갓길포함)'가 없으므로 영상 단위로는 경계를 확인해야 한다: 선행사고로 도로에 서 있던 차 → 차42-1, 고속도로 갓길 → 차42-3, 고속도로 차로에 정차 → 차42-1, 신호대기 등 정지 직후 → 차41-1. 해설: A 수정요소를 먼저 가감하고 B 비율이 100 미만일 때만 B 가산. ①=폭우·진한 안개·가로등 없는 야간, ②=도로교통법 제32·33조 위반 주정차, ③=제34조 위반, ④=야간 전조등·차폭등·미등·비상등 미점등 또는 시야불량 시 비상등 미점등(원문: '다만, 주정차 금지 구역이 아닌 곳은 위법하게 주정차한 과실은 없으므로 적용하지 않는다'), ⑤=고장 등으로 부득이 주정차했고 갓길로 옮길 수 없었거나 옮기던 중·시간 여유가 없던 경우 A 감산. 추돌이 아닌 충돌·접촉에도 적용."
+    },
+    {
+      "traffic_accident_type": 1,
+      "chart_no": "차41-1",
+      "chart_title": "양 차량 주행 중 후방 추돌(앞차량 정지 직후 포함)",
+      "legacy_ref": "AI Hub 설명서 p.7: 직선도로 / 추돌 사고 / A 후행 추돌 / B 선행 직진 (100:0)",
+      "mapping_status": "확정",
+      "page": 352,
+      "base_rate": {"a": 100, "b": 0},
+      "aihub_base_rate": {"a": 100, "b": 0},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "residential_or_commercial_area", "ref": "④", "target": "a", "delta": 10, "label": "주택가·상점가 등", "fact": "scene.residential_or_commercial_area == true"},
+        {"id": "a_notable_negligence", "ref": null, "target": "a", "delta": 10, "label": "A현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": null, "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "b_slow_driving_or_unjustified_stop", "ref": "①", "target": "b", "delta": 10, "label": "저속주행 또는 편도3차로 이상 도로 에서 이유 없는 정지", "fact": "b.below_minimum_speed == true or (road.lanes_per_direction >= 3 and b.unjustified_stop == true)"},
+        {"id": "b_brake_light_failure", "ref": "②", "target": "b", "delta": 20, "label": "B 제동등화의 고장", "fact": "b.brake_lights_working == false"},
+        {"id": "b_unjustified_sudden_stop", "ref": "③", "target": "b", "delta": 30, "label": "B 이유 없는 급정지", "fact": "b.unjustified_sudden_stop == true"}
+      ],
+      "notes": "舊 253, 390, 391, 507 기준. 고속도로·자동차전용도로 포함. 해설: ①~③ 사유로 B 과실이 인정되어 A 과실이 100% 미만인 경우에 한하여 A 수정요소(④, 현저, 중대)를 가산한다. ①과 ③은 중복 적용하지 않는다. ①은 최저속도가 정해진 도로의 저속주행(교통 정체 등 부득이한 경우 제외) 또는 편도 3차로 이상 주행차로의 이유 없는 정지. ②에는 제동등 미점등, 오염으로 조명도 불충분, 야간 미등 미점등 포함(주변이 밝아 앞차 인식에 어려움이 없으면 가산하지 않을 수 있음). ③ 고의적 급정거는 면부책 판단 사항이라 제외. 도표에 B 현저·중대 행은 없다. 앞차가 선행사고로 주·정차 중이었으면 차42-1. AI Hub 194(고속도로 추돌, 100:0)도 같은 도표로 갈 가능성이 높지만 이 파일 범위 밖."
+    },
+    {
+      "traffic_accident_type": 13,
+      "chart_no": "차43-4",
+      "chart_title": "정체 중 급 차로 변경 사고",
+      "legacy_ref": "AI Hub 설명서 p.8: 직선도로 / 차로변경(진로변경) / A 정체차로에서 대기 중 진로변경(측면 충돌) / B 직진(측면 충돌) (100:0)",
+      "mapping_status": "확정",
+      "page": 381,
+      "base_rate": {"a": 100, "b": 0},
+      "aihub_base_rate": {"a": 100, "b": 0},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "a_notable_negligence", "ref": null, "target": "a", "delta": 10, "label": "A 현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": null, "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "b_notable_negligence", "ref": null, "target": "b", "delta": 10, "label": "B 현저한 과실", "fact": "b.notable_negligence == true"},
+        {"id": "b_gross_negligence", "ref": null, "target": "b", "delta": 20, "label": "B 중대한 과실", "fact": "b.gross_negligence == true"}
+      ],
+      "notes": "舊 252-3, 388-1, 389-1 기준. 도표 A/B 문구가 AI Hub와 글자까지 같다. 활용시 참고: A가 진로변경 전에 신호대기·정체로 이미 대기 중이거나 거의 정지한 경우에 적용. B가 A 옆을 지나는 중에 A가 갑자기 바꾼 경우에만 해당하고, B와 상당한 거리가 확보된 상태에서 바꿨으면 해당하지 않는다(그때는 차43-2 등 검토 필요). 맨 오른쪽 우회전 대기행렬에서 갑자기 진로변경한 경우에도 준용 가능."
+    },
+    {
+      "traffic_accident_type": 5,
+      "chart_no": "차31-1",
+      "chart_title": "직진 대 중앙선 침범 역주행",
+      "legacy_ref": "AI Hub 설명서 p.7: 직선도로 / 역주행 사고(중앙선 침범) / A 직진 / B 중앙선 침범 직진 (0:100)",
+      "mapping_status": "확정",
+      "page": 328,
+      "base_rate": {"a": 0, "b": 100},
+      "aihub_base_rate": {"a": 0, "b": 100},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "a_notable_negligence", "ref": "①", "target": "a", "delta": 10, "label": "A 현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": "②", "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "b_overtaking_in_no_passing_zone", "ref": "③", "target": "b", "delta": 10, "label": "B 추월금지 장소에서 추월", "fact": "b.overtaking == true and road.no_passing_zone == true"},
+        {"id": "b_notable_negligence", "ref": "①", "target": "b", "delta": 10, "label": "B 현저한 과실", "fact": "b.notable_negligence == true"},
+        {"id": "b_gross_negligence", "ref": "②", "target": "b", "delta": 20, "label": "B 중대한 과실", "fact": "b.gross_negligence == true"}
+      ],
+      "notes": "舊 249, 382, 383 기준. 후보: 차31-3(중앙선침범 좌회전·유턴, 0:100), 차32-1(중앙선 없는 도로 교행, 50:50). AI Hub의 '중앙선 침범 직진'은 역주행이라 차31-1로 확정. 해설: ① A 현저한 과실 예시 = 중앙선 침범차를 발견하고도 오른쪽 회피·제동을 게을리하거나 전방주시태만으로 뒤늦게 발견한 경우. ② 중대한 과실은 사고와 인과관계가 없으면 고려하지 않음. ③ 추월금지장소·이중추월 등 추월 자체가 금지된 경우 B 과실 10%까지 가산. 총설 원칙상 A 수정요소를 먼저 적용하고 B가 100 미만일 때만 B 가산. 적용 제외: 도로 밖으로 나가려고 중앙선을 넘어 좌회전·횡단 → 차31-3; 일방통행·우측 폭 부족·통행방법 지정 등 도로교통법 제13조 제4항에 따라 중앙·좌측 통행이 허용된 경우."
+    },
+    {
+      "traffic_accident_type": 12,
+      "chart_no": "차43-3",
+      "chart_title": "좌우 동시 차로 변경(진로 변경) 사고",
+      "legacy_ref": "AI Hub 설명서 p.8: 직선도로 / 차로변경(진로변경) / A 동시 차로변경(진로변경) / B 동시 차로변경(진로변경) (50:50)",
+      "mapping_status": "확정",
+      "page": 378,
+      "base_rate": {"a": 50, "b": 50},
+      "aihub_base_rate": {"a": 50, "b": 50},
+      "rate_matches": true,
+      "modifiers": [
+        {"id": "a_turn_signal_missing_or_late", "ref": null, "target": "a", "delta": 10, "label": "A진로변경신호불이행·지연", "fact": "a.turn_signal == false or a.turn_signal_late == true"},
+        {"id": "a_restricted_lane_violation", "ref": null, "target": "a", "delta": 10, "label": "A 전용차로 위반", "fact": "a.entered_restricted_lane == true"},
+        {"id": "a_lane_change_from_congested_lane", "ref": "①", "target": "a", "delta": 10, "label": "A 정체차로변경", "fact": "a.changed_from_congested_lane == true"},
+        {"id": "a_lane_change_prohibited_zone", "ref": null, "target": "a", "delta": 20, "label": "A 진로변경 금지장소", "fact": "a.crossed_solid_lane_line == true"},
+        {"id": "a_notable_negligence", "ref": null, "target": "a", "delta": 10, "label": "A 현저한 과실", "fact": "a.notable_negligence == true"},
+        {"id": "a_gross_negligence", "ref": null, "target": "a", "delta": 20, "label": "A 중대한 과실", "fact": "a.gross_negligence == true"},
+        {"id": "a_start_after_stop", "ref": "②", "target": "a", "delta": 20, "label": "A 정차후 출발", "fact": "a.started_from_stop == true"},
+        {"id": "b_turn_signal_missing_or_late", "ref": null, "target": "b", "delta": 10, "label": "B진로변경신호불이행·지연", "fact": "b.turn_signal == false or b.turn_signal_late == true"},
+        {"id": "b_restricted_lane_violation", "ref": null, "target": "b", "delta": 10, "label": "B 전용차로 위반", "fact": "b.entered_restricted_lane == true"},
+        {"id": "b_lane_change_from_congested_lane", "ref": "①", "target": "b", "delta": 10, "label": "B 정체차로변경", "fact": "b.changed_from_congested_lane == true"},
+        {"id": "b_lane_change_prohibited_zone", "ref": null, "target": "b", "delta": 20, "label": "B 진로변경 금지장소", "fact": "b.crossed_solid_lane_line == true"},
+        {"id": "b_notable_negligence", "ref": null, "target": "b", "delta": 10, "label": "B 현저한 과실", "fact": "b.notable_negligence == true"},
+        {"id": "b_gross_negligence", "ref": null, "target": "b", "delta": 20, "label": "B 중대한 과실", "fact": "b.gross_negligence == true"}
+      ],
+      "notes": "舊 252-2, 389-3 기준. 도표상 '정차후 출발'은 A에만 있고 B에는 없다(원문 그대로). 해설: ① 정체차로에서 대기 중 진로변경 시 10%까지 가산. ② A가 정차 후 출발하며 차로를 변경하면 20% 가산하고, 이때 정체차로변경 10%는 중복 적용하지 않는다. 활용시 참고: 양 차량이 거의 동시에 진로를 바꾼 경우에만 적용. 한쪽이 이미 진로변경을 마치고 상당 시간·거리를 직진한 경우에는 적용하지 않는다(그때는 차43-2 검토). 도표 그림은 A가 오른쪽 3차로→2차로, B가 왼쪽 1차로→2차로이나 비율은 좌우 대칭."
+    }
+  ]
+}
