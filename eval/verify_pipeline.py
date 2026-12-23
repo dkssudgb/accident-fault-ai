@@ -21,6 +21,8 @@ from ultralytics import YOLO
 FPS = 15
 DURATION = 10
 WIDTH = 1280
+# GPU용 기본값. NVIDIA GPU 없이 CPU로 돌리면 느리므로 "yolo11n.pt"로 바꾸세요
+# (n은 m 대비 계산량 약 1/10이지만 작은 객체를 더 놓칠 수 있음)
 MODEL = "yolo11m.pt"
 OUT = Path("data/work")
 

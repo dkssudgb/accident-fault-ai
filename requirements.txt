@@ -1,41 +1,60 @@
 # Fault Check - Python dependencies
 #
-# ⚠️ torch/torchvision은 이 파일에 없습니다. 반드시 먼저 설치하세요:
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
-#   (CUDA 13.2 기준. 드라이버 580 이상 필요)
-#   설치 후 확인: python -c "import torch; print(torch.cuda.is_available())"
+# 설치: pip install -r requirements.txt
 #
-# 그다음: pip install -r requirements.txt
+# ⚠️ 설치 전에 아래 [PyTorch] 구역에서 PC 환경에 맞는 줄 하나만 주석을 해제하세요.
+#    (기본값: CPU. NVIDIA GPU가 있으면 CPU 줄을 주석 처리하고 GPU 줄의 주석을 해제)
+#    GPU 유무 확인: nvidia-smi 명령이 실행되면 NVIDIA GPU 있음
+#
+# 주석 처리된 패키지 표기
+#   # [미사용]  아직 코드에서 쓰지 않음. 해당 모듈을 만들 때 주석을 해제하세요.
+#   # [pip 불가] pip로 설치되지 않음. 설명에 적힌 방법으로 따로 설치하세요.
+
+# ---- PyTorch (하나만 선택) ----
+# [NVIDIA GPU 없는 PC] Intel/AMD 내장 그래픽 노트북 등
+#   확인: python -c "import torch; print(torch.__version__)"   → 버전 뒤에 +cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+# [NVIDIA GPU 있는 PC/서버] CUDA 13.2 기준, 드라이버 580 이상 필요
+#   확인: python -c "import torch; print(torch.cuda.is_available())"   → True
+# --extra-index-url https://download.pytorch.org/whl/cu132
+torch
+torchvision
 
 # ---- 공통 ----
 numpy>=1.26
 pandas>=2.2
-pyyaml>=6.0
-tqdm>=4.66
-python-dotenv>=1.0
+# pyyaml>=6.0                  # [미사용]
+# tqdm>=4.66                   # [미사용]
+# python-dotenv>=1.0           # [미사용]
 
 # ---- 영상 처리 (디코딩·프레임 샘플링) ----
 opencv-python>=4.10
+# ffmpeg                       # [pip 불가] 외부 프로그램. eval/verify_pipeline.py에서 호출
+#                              #   설치: conda install -c conda-forge ffmpeg
 
 # ---- 객체 인식·추적 (models/) ----
-ultralytics>=8.3        # YOLO 탐지 + ByteTrack 추적
-lap>=0.5.12             # 추적기 매칭(ultralytics tracker 의존)
+ultralytics>=8.3               # YOLO 탐지 + ByteTrack 추적
+lap>=0.5.12                    # 추적기 매칭(ultralytics tracker 의존)
 
 # ---- 규칙 엔진 (rules/) ----
-pydantic>=2.7
+pymupdf>=1.24                  # PDF 표 추출 (build_accident_types.py)
+# pydantic>=2.7                # [미사용]
 
 # ---- API 서버 (server/) ----
-fastapi>=0.115
-uvicorn[standard]>=0.30
-python-multipart>=0.0.9  # 영상 업로드(multipart/form-data)
+# fastapi>=0.115               # [미사용]
+# uvicorn[standard]>=0.30      # [미사용]
+# python-multipart>=0.0.9      # [미사용] 영상 업로드(multipart/form-data)
 
 # ---- 평가 (eval/) ----
-scikit-learn>=1.5
+# scikit-learn>=1.5            # [미사용]
 matplotlib>=3.9
 
-# ---- 개발·테스트 ----
-pytest>=8.0
+# ---- 노트북 (notebooks/) ----
+ipykernel>=6.29                # Jupyter/VS Code에서 노트북 실행
 
-# ---- 2단계 확장 시 (지금은 사용 안 함) ----
-# sentence-transformers>=3.0   # 사례 의미 검색
-# faiss-cpu>=1.8               # 벡터 인덱스
+# ---- 개발·테스트 ----
+# pytest>=8.0                  # [미사용]
+
+# ---- 2단계 확장 시 ----
+# sentence-transformers>=3.0   # [미사용] 사례 의미 검색
+# faiss-cpu>=1.8               # [미사용] 벡터 인덱스
